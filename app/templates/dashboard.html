@@ -10,6 +10,11 @@
   {% else %}
   <p>⚠️ Strava ist noch nicht verbunden. <a class="btn" href="/strava/verbinden">Jetzt verbinden</a></p>
   {% endif %}
+  {% if garmin_connected %}
+  <p>✅ Garmin Connect ist eingerichtet.</p>
+  {% else %}
+  <p>⚠️ Garmin Connect ist noch nicht eingerichtet. Siehe docs/SETUP.md, Abschnitt "Garmin".</p>
+  {% endif %}
 </div>
 
 <div class="card">

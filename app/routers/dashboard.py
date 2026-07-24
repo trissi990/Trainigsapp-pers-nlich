@@ -8,19 +8,24 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db import get_session
-from app.integrations import strava
+from app.integrations import garmin, strava
 from app.models import Activity, HealthMetric, PlanDay
 
 router = APIRouter()
 templates = Jinja2Templates(directory="app/templates")
 
 METRIC_LABELS = {
-    "resting_heart_rate": "Ruhepuls",
-    "heart_rate_variability": "HRV",
+    "resting_heart_rate": "Ruhepuls (Apple Health)",
+    "heart_rate_variability": "HRV (Apple Health)",
     "sleep_analysis": "Schlaf (Std.)",
     "active_energy": "Aktive Energie (kcal)",
     "weight_body_mass": "Körpergewicht (kg)",
     "step_count": "Schritte",
+    "garmin_vo2max": "VO2max-Schätzung (Garmin)",
+    "garmin_training_load": "Training Load (Garmin)",
+    "garmin_body_battery": "Body Battery (Garmin)",
+    "garmin_hrv": "HRV (Garmin)",
+    "garmin_resting_hr": "Ruhepuls (Garmin)",
 }
 
 
@@ -62,5 +67,6 @@ def dashboard(request: Request, session: Session = Depends(get_session)):
             "latest_metrics": latest_metrics,
             "upcoming_plan": upcoming_plan,
             "strava_connected": strava.is_connected(session),
+            "garmin_connected": garmin.is_connected(),
         },
     )
