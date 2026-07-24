@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
 from app.db import init_db
-from app.routers import checkin, dashboard, goals, plan
+from app.routers import checkin, dashboard, goals, plan, strava_auth
 
 app = FastAPI(title="Trainings- & Ernährungs-App")
 
@@ -14,6 +14,7 @@ app.include_router(dashboard.router)
 app.include_router(plan.router)
 app.include_router(goals.router)
 app.include_router(checkin.router)
+app.include_router(strava_auth.router)
 
 
 @app.on_event("startup")

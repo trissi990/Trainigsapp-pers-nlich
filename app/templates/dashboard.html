@@ -4,6 +4,15 @@
 <h1>Dashboard</h1>
 
 <div class="card">
+  <h2>Verbindungen</h2>
+  {% if strava_connected %}
+  <p>✅ Strava ist verbunden.</p>
+  {% else %}
+  <p>⚠️ Strava ist noch nicht verbunden. <a class="btn" href="/strava/verbinden">Jetzt verbinden</a></p>
+  {% endif %}
+</div>
+
+<div class="card">
   <h2>Letzte Trainingseinheiten</h2>
   {% if activities %}
   <table>

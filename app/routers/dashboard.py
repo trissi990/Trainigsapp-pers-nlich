@@ -8,6 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db import get_session
+from app.integrations import strava
 from app.models import Activity, HealthMetric, PlanDay
 
 router = APIRouter()
@@ -60,5 +61,6 @@ def dashboard(request: Request, session: Session = Depends(get_session)):
             "activities": activities,
             "latest_metrics": latest_metrics,
             "upcoming_plan": upcoming_plan,
+            "strava_connected": strava.is_connected(session),
         },
     )
