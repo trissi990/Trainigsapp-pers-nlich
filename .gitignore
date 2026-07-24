@@ -5,7 +5,7 @@ __pycache__/
 .env
 data/*.db
 data/*.db-journal
-data/health_import/processed/
+data/garmin_tokens/
 .garminconnect/
 *.log
 .DS_Store
