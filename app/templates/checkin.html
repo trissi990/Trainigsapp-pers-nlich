@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Check-in{% endblock %}
+{% block content %}
+<h1>Trainings-Check-in</h1>
+<p>Wie ist die geplante Einheit gelaufen? Das hilft der App, den weiteren Plan
+   realistisch anzupassen.</p>
+
+<div class="card">
+  <form method="post" action="/checkin">
+    <label>Für welchen Tag?</label>
+    <select name="plan_day_id">
+      {% for p in plan_days %}
+      <option value="{{ p.id }}">{{ p.date.strftime("%a %d.%m.%Y") }} – {{ p.session_type.value }} ({{ p.description }})</option>
+      {% endfor %}
+    </select>
+
+    <label>Status</label>
+    <select name="status">
+      <option value="erledigt">Erledigt wie geplant</option>
+      <option value="teilweise">Teilweise / anders gemacht</option>
+      <option value="ausgefallen">Ausgefallen</option>
+    </select>
+
+    <label>Kommentar (optional)</label>
+    <textarea name="comment" rows="3" placeholder="z.B. hat sich hart angefühlt, oder: war krank"></textarea>
+
+    <p><button class="btn" type="submit">Absenden</button></p>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Letzte Check-ins</h2>
+  {% if recent_checkins %}
+  <table>
+    {% for c in recent_checkins %}
+    <tr>
+      <td>{{ c.created_at.strftime("%d.%m.%Y %H:%M") }}</td>
+      <td><span class="badge {{ c.status.value }}">{{ c.status.value }}</span></td>
+      <td>{{ c.comment }}</td>
+      <td><small>{{ c.source.value }}</small></td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>Noch keine Check-ins abgegeben.</p>
+  {% endif %}
+</div>
+{% endblock %}

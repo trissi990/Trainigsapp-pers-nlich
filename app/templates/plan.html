@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Trainingsplan{% endblock %}
+{% block content %}
+<h1>Trainingsplan</h1>
+<p>Der Plan wird jede Nacht automatisch anhand deiner Ziele, absolvierten Einheiten
+   und Erholungswerte neu berechnet.</p>
+
+<div class="card">
+  <table>
+    <tr><th>Datum</th><th>Typ</th><th>Beschreibung</th><th>Status</th><th>Warum</th></tr>
+    {% for p in plan_days %}
+    <tr>
+      <td>{{ p.date.strftime("%a %d.%m.%Y") }}</td>
+      <td>{{ p.session_type.value }}</td>
+      <td>{{ p.description }}</td>
+      <td><span class="badge {{ p.status.value }}">{{ p.status.value }}</span></td>
+      <td><small>{{ p.generation_reason }}</small></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

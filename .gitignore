@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+data/*.db
+data/*.db-journal
+data/health_import/processed/
+.garminconnect/
+*.log
+.DS_Store

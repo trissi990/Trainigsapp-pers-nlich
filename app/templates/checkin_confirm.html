@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Check-in bestätigt{% endblock %}
+{% block content %}
+<h1>Danke!</h1>
+<div class="card">
+  {% if success %}
+  <p>Dein Check-in wurde gespeichert: <strong>{{ status_label }}</strong>.</p>
+  <p>Der Trainingsplan wird beim nächsten automatischen Lauf entsprechend angepasst.</p>
+  {% else %}
+  <p>Dieser Link ist ungültig oder abgelaufen. Du kannst den Check-in auch
+     jederzeit direkt hier in der App nachtragen.</p>
+  {% endif %}
+  <p><a class="btn" href="/checkin">Zum Check-in-Formular</a></p>
+</div>
+{% endblock %}

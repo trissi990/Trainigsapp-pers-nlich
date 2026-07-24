@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Trainings-App{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🏃 Trainings- &amp; Ernährungs-App</div>
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="/plan">Trainingsplan</a>
+      <a href="/ziele">Ziele</a>
+      <a href="/checkin">Check-in</a>
+    </nav>
+  </header>
+  <main class="content">
+    {% for message in flash_messages|default([]) %}
+      <div class="flash">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

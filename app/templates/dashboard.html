@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+
+<div class="card">
+  <h2>Letzte Trainingseinheiten</h2>
+  {% if activities %}
+  <table>
+    <tr><th>Datum</th><th>Sportart</th><th>Dauer</th><th>Distanz</th><th>Quelle</th></tr>
+    {% for a in activities %}
+    <tr>
+      <td>{{ a.start_time.strftime("%d.%m.%Y %H:%M") }}</td>
+      <td>{{ a.sport_type }} {% if a.name %}– {{ a.name }}{% endif %}</td>
+      <td>{{ (a.duration_s // 60) }} min</td>
+      <td>{{ "%.1f"|format(a.distance_m / 1000) }} km</td>
+      <td>{{ a.source.value }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>Noch keine Aktivitäten importiert. Sobald Strava/Garmin verbunden sind, erscheinen sie hier.</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>Erholungsstatus (letzte Werte)</h2>
+  {% if latest_metrics %}
+  <table>
+    {% for m in latest_metrics %}
+    <tr><td>{{ m.label }}</td><td>{{ m.value }} {{ m.unit }}</td><td>{{ m.date }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>Noch keine Apple-Health-Daten importiert.</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>Nächste Tage im Trainingsplan</h2>
+  {% if upcoming_plan %}
+  <table>
+    {% for p in upcoming_plan %}
+    <tr>
+      <td>{{ p.date.strftime("%a %d.%m.") }}</td>
+      <td>{{ p.session_type.value }}</td>
+      <td>{{ p.description }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>Noch kein Trainingsplan vorhanden. Lege zuerst ein Ziel unter "Ziele" an.</p>
+  {% endif %}
+  <p><a class="btn" href="/plan">Ganzen Plan ansehen</a></p>
+</div>
+{% endblock %}

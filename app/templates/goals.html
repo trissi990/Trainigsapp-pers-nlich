@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Ziele{% endblock %}
+{% block content %}
+<h1>Trainingsziele</h1>
+
+<div class="card">
+  <h2>Neues Ziel anlegen</h2>
+  <form method="post" action="/ziele">
+    <label>Titel (z.B. "Hyrox München")</label>
+    <input type="text" name="title" required>
+
+    <label>Sportart</label>
+    <select name="sport_type">
+      <option>Lauf</option>
+      <option>Rad</option>
+      <option>Hyrox</option>
+      <option>CrossFit</option>
+      <option>Triathlon</option>
+      <option>Sonstiges</option>
+    </select>
+
+    <label>Datum des Wettkampfs (optional)</label>
+    <input type="date" name="race_date">
+
+    <label>Zielbeschreibung (z.B. "unter 65 Minuten")</label>
+    <input type="text" name="target_description">
+
+    <label>Trainingsumfang pro Woche (Stunden)</label>
+    <input type="number" step="0.5" name="weekly_hours_target" value="6">
+
+    <label>Notizen</label>
+    <textarea name="notes" rows="3"></textarea>
+
+    <p><button class="btn" type="submit">Ziel speichern</button></p>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Aktuelle Ziele</h2>
+  {% if goals %}
+  <table>
+    <tr><th>Titel</th><th>Sportart</th><th>Wettkampf</th><th>Ziel</th><th>Std./Woche</th><th></th></tr>
+    {% for g in goals %}
+    <tr>
+      <td>{{ g.title }}</td>
+      <td>{{ g.sport_type }}</td>
+      <td>{{ g.race_date.strftime("%d.%m.%Y") if g.race_date else "-" }}</td>
+      <td>{{ g.target_description }}</td>
+      <td>{{ g.weekly_hours_target }}</td>
+      <td>
+        <form method="post" action="/ziele/{{ g.id }}/loeschen" style="display:inline">
+          <button class="btn secondary" type="submit">Löschen</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>Noch keine Ziele hinterlegt.</p>
+  {% endif %}
+</div>
+{% endblock %}
