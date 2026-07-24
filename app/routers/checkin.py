@@ -7,28 +7,13 @@ from fastapi.templating import Jinja2Templates
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.checkin_service import STATUS_LABELS, apply_checkin
 from app.db import get_session
 from app.models import CheckIn, CheckInSource, PlanDay, PlanStatus
 from app.security import read_checkin_token
 
 router = APIRouter()
 templates = Jinja2Templates(directory="app/templates")
-
-STATUS_LABELS = {
-    PlanStatus.erledigt: "Erledigt wie geplant",
-    PlanStatus.teilweise: "Teilweise / anders gemacht",
-    PlanStatus.ausgefallen: "Ausgefallen",
-}
-
-
-def _apply_checkin(session: Session, plan_day_id: int | None, status: PlanStatus, comment: str, source: CheckInSource) -> None:
-    checkin = CheckIn(plan_day_id=plan_day_id, status=status, comment=comment, source=source)
-    session.add(checkin)
-    if plan_day_id:
-        plan_day = session.get(PlanDay, plan_day_id)
-        if plan_day:
-            plan_day.status = status
-    session.commit()
 
 
 @router.get("/checkin")
@@ -59,7 +44,7 @@ def checkin_submit(
     comment: str = Form(""),
     session: Session = Depends(get_session),
 ):
-    _apply_checkin(session, plan_day_id, status, comment, CheckInSource.web)
+    apply_checkin(session, plan_day_id, status, comment, CheckInSource.web)
     from fastapi.responses import RedirectResponse
 
     return RedirectResponse("/checkin", status_code=303)
@@ -77,7 +62,7 @@ def checkin_via_link(token: str, request: Request, session: Session = Depends(ge
         )
 
     status = PlanStatus(data["status"])
-    _apply_checkin(session, data.get("plan_day_id"), status, "", CheckInSource.email)
+    apply_checkin(session, data.get("plan_day_id"), status, "", CheckInSource.email)
     return templates.TemplateResponse(
         request,
         "checkin_confirm.html",

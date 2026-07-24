@@ -9,16 +9,34 @@ Hilfsfunktionen fuer den sicheren Umgang mit Zugangsdaten und Links.
 """
 from __future__ import annotations
 
+import logging
+
 import keyring
+import keyring.errors
 from itsdangerous import BadSignature, URLSafeTimedSerializer
 
 from app.config import settings
 
+logger = logging.getLogger(__name__)
+
 _KEYRING_SERVICE = "trainingsapp"
 
 
+def _get_password(service: str, username: str) -> str | None:
+    if not username:
+        return None
+    try:
+        return keyring.get_password(service, username)
+    except keyring.errors.KeyringError as exc:
+        logger.warning(
+            "Kein Zugriff auf den Credential-Speicher (%s). Zugangsdaten "
+            "gelten als nicht eingerichtet. Details: %s", service, exc,
+        )
+        return None
+
+
 def get_garmin_password() -> str | None:
-    return keyring.get_password(_KEYRING_SERVICE + "_garmin", settings.garmin_email)
+    return _get_password(_KEYRING_SERVICE + "_garmin", settings.garmin_email)
 
 
 def set_garmin_password(password: str) -> None:
@@ -26,7 +44,7 @@ def set_garmin_password(password: str) -> None:
 
 
 def get_icloud_app_password() -> str | None:
-    return keyring.get_password(_KEYRING_SERVICE + "_icloud", settings.email_address)
+    return _get_password(_KEYRING_SERVICE + "_icloud", settings.email_address)
 
 
 def set_icloud_app_password(password: str) -> None:
